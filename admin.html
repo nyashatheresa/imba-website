@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>IMBA Website Control Center — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    [hidden] { display: none !important; }
+    .adm-bar { position: sticky; top: 0; z-index: 40; background: rgba(246,243,237,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .adm-wrap { max-width: 1180px; margin: 28px auto 70px; padding: 0 20px; }
+    .adm-gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px 16px; }
+    .adm-gate-card { width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px; display: grid; gap: 16px; box-shadow: 0 8px 28px rgba(25,29,25,.05); }
+    .adm-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .adm-btn { background: var(--forest); color: #f6f3ed; border: 1px solid var(--forest); border-radius: 5px; padding: 9px 15px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .adm-btn:hover { opacity: .92; }
+    .adm-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .adm-btn.copper { background: var(--copper); border-color: var(--copper); color: #191d19; }
+    .adm-btn.ghost { background: #fff; color: var(--forest); border-color: var(--border); }
+    .adm-btn.danger { background: #fff; color: #a62b2b; border-color: #e4c5c5; }
+    .adm-status { padding: 12px 16px; border-radius: 6px; background: #fff; border: 1px solid var(--border); font-size: 13.5px; font-weight: 600; color: var(--forest); margin: 16px 0; }
+    .adm-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+    .adm-tabs button { background: #fff; border: 1px solid var(--border); color: var(--forest); padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .adm-tabs button.active { background: var(--forest); color: #f6f3ed; border-color: var(--forest); }
+    .adm-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 18px; }
+    .adm-card h2 { font-family: 'Manrope', sans-serif; font-size: 18px; margin: 0 0 6px; color: var(--forest); }
+    .adm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .adm-item { background: var(--cream); border: 1px solid var(--border); border-radius: 8px; padding: 15px; display: grid; gap: 10px; }
+    .adm-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .adm-field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px; }
+    .adm-field input, .adm-field textarea, .adm-field select { width: 100%; padding: 9px 11px; border: 1px solid #ccc7bc; border-radius: 5px; background: #fff; font-size: 13.5px; color: var(--ink); }
+    .adm-field textarea { min-height: 76px; resize: vertical; }
+    .adm-img-row { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+    .adm-img-row img { width: 92px; height: 92px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: #eae5dc; flex-shrink: 0; }
+    .adm-img-inputs { flex: 1; min-width: 200px; display: grid; gap: 6px; }
+    .adm-check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--forest); cursor: pointer; }
+    .adm-help { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
+    @media (max-width: 760px) { .adm-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <section id="adm-auth-gate" class="adm-gate-wrap">
+    <div class="adm-gate-card">
+      <div class="brand-logo">
+        <img id="adm-gate-logo" src="assets/imba-symbol.jpg" alt="IMBA" style="width:40px;height:40px"/>
+        <div>
+          <strong style="letter-spacing:.18em;color:var(--forest)">IMBA</strong>
+          <span style="display:block;font-size:11px;color:var(--muted);letter-spacing:.14em">WEBSITE CONTROL CENTER</span>
+        </div>
+      </div>
+
+      <div>
+        <h1 id="adm-gate-title" style="font-family:'Manrope',sans-serif;font-size:22px;color:var(--forest);margin:0 0 6px">Admin Sign-In</h1>
+        <p id="adm-gate-note" class="adm-help">Sign in with an authorized IMBA administrator account to manage website content and media.</p>
+      </div>
+
+      <form id="adm-login-form" style="display:grid;gap:12px">
+        <div class="adm-field">
+          <label for="adm-email">Email</label>
+          <input id="adm-email" type="email" autocomplete="email" placeholder="Administrator email" required/>
+        </div>
+        <div class="adm-field">
+          <label for="adm-password">Password</label>
+          <input id="adm-password" type="password" autocomplete="current-password" placeholder="Password" required/>
+        </div>
+        <div id="adm-confirm-field" class="adm-field" hidden>
+          <label for="adm-confirm-password">Confirm password</label>
+          <input id="adm-confirm-password" type="password" autocomplete="new-password"/>
+          <p class="adm-help">Use a unique password with at least 12 characters. Confirm your email before signing in.</p>
+        </div>
+        <button type="button" id="adm-auth-toggle" class="adm-btn ghost">Create administrator account</button>
+        <button type="submit" id="adm-login-submit" class="adm-btn" style="width:100%">Sign In</button>
+      </form>
+
+      <div id="adm-gate-msg" class="adm-help" role="status" style="color:var(--forest);font-weight:600" hidden></div>
+
+      <div id="adm-gate-signout-row" class="adm-actions" hidden>
+        <button type="button" id="adm-gate-logout" class="adm-btn ghost" style="flex:1">Sign Out</button>
+        <a href="index.html" class="adm-btn">Return to website</a>
+      </div>
+
+      <div id="adm-local-unlock" style="display:grid;gap:10px" hidden>
+        <p class="adm-help">Online backend sign-in is not configured in <code>supabase-config.js</code>. Because you opened this file locally on your own computer, you can unlock the offline editor to generate an updated <code>site-defaults.js</code>.</p>
+        <button type="button" id="btn-local-unlock" class="adm-btn">Open Local Static Editor</button>
+      </div>
+
+      <div style="text-align:center;padding-top:4px">
+        <a href="index.html" style="font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:underline">&larr; Return to IMBA website</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="adm-workspace" hidden>
+    <header class="adm-bar">
+      <div class="brand-logo">
+        <img id="adm-logo" src="assets/imba-symbol.jpg" alt="IMBA" style="width:40px;height:40px"/>
+        <div>
+          <strong style="letter-spacing:.18em;color:var(--forest)">IMBA ADMIN</strong>
+          <span style="display:block;font-size:11px;color:var(--muted)">No-Code Website Control Center</span>
+        </div>
+      </div>
+      <div class="adm-actions">
+        <a href="index.html" class="adm-btn ghost">View Website ↗</a>
+        <button type="button" class="adm-btn ghost" id="btn-preview">Save Local Preview</button>
+        <button type="button" class="adm-btn copper" id="btn-download-js">Download site-defaults.js</button>
+        <button type="button" class="adm-btn" id="btn-publish" hidden>Publish Live (Cloud)</button>
+        <button type="button" class="adm-btn ghost" id="adm-logout" hidden>Sign Out</button>
+      </div>
+    </header>
+
+    <main class="adm-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">NO-CODE WEBSITE MANAGER</div>
+          <h1 style="font-size:clamp(34px,4.5vw,52px);color:var(--forest);margin-bottom:6px">Control your website without coding.</h1>
+          <p class="adm-help" style="margin:0">Edit slideshows, choose which Signature Styles appear on the homepage, change prices, offers, FAQs, and contacts. Then click <strong>Download site-defaults.js</strong> or publish live.</p>
+        </div>
+        <div class="adm-actions">
+          <button type="button" class="adm-btn ghost" id="btn-export-json">Export JSON</button>
+          <label class="adm-btn ghost" style="display:inline-flex;align-items:center">Import JSON<input type="file" id="input-import-json" accept="application/json" hidden/></label>
+          <button type="button" class="adm-btn danger" id="btn-reset">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div id="adm-status" class="adm-status" role="status">Ready — make edits below, preview them locally, or download your updated site-defaults.js file.</div>
+
+      <div class="adm-tabs" id="adm-tabs"></div>
+      <div id="adm-body"></div>
+    </main>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script src="site-defaults.js"></script>
+  <script src="admin-studio.js"></script>
+</body>
+</html>

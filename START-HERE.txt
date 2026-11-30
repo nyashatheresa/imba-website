@@ -1,0 +1,27 @@
+IMBA DESIGN & BUILD — UPDATED WEBSITE + PROTECTED NO-CODE ADMIN CONTROL CENTER
+
+WHAT IS INCLUDED
+- index.html        Homepage with 5-photo hero slideshow, 2 featured Signature Styles, Our Story, Services, Process & FAQs
+- projects.html     Signature Styles gallery with ALL 8 interior photographs and click-to-enlarge lightbox
+- about.html        About IMBA page with animated photo banner
+- services.html     Five Services & pricing page with animated photo banner
+- contact.html      Contact & WhatsApp enquiry page
+- admin.html        Protected No-Code Website Control Center (not linked in public navigation or footer)
+- assets/           All 8 interior photographs + IMBA brand logo & symbol
+- site-defaults.js  All website text, photos, slideshows, services, prices & FAQs in one file
+
+ACCESSING THE ADMIN CONTROL CENTER
+- Public pages do not show any Admin link in the header, mobile menu, or footer.
+- To open the Control Center, go directly to /admin.html (or open admin.html from your extracted folder).
+- On hosted websites, admin.html shows only the Admin Sign-In screen until an approved administrator signs in.
+
+HOW TO EDIT YOUR WEBSITE WITHOUT CODING
+1. ONLINE LIVE CMS (recommended for hosted sites):
+   - Fill in supabase-config.js and follow SETUP-GUIDE.md.
+   - Approved emails: sales@imbadesignandbuild.co.zw and mpofunyasha2005@gmail.com.
+   - Visit /admin.html, select Create administrator account, set and confirm a unique password of at least 12 characters, verify your email, then sign in.
+   - Edit slideshows, Signature Styles, prices, banners, FAQs, and contacts, then click "Publish Live (Cloud)".
+2. LOCAL STATIC EDITING (on your own computer):
+   - Extract this ZIP and open admin.html locally (e.g. VS Code Live Server or directly in your browser).
+   - Click "Open Local Static Editor", make your edits, and click "Download site-defaults.js".
+   - Replace site-defaults.js in this folder and re-upload to Vercel, Netlify, or Cloudflare Pages.

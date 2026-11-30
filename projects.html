@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Explore all 8 signature interior styles by IMBA Design & Build."/>
+  <title>Signature Styles | IMBA Design & Build</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body data-page="projects">
+<div id="imba-preview-bar"></div>
+<div class="promo" id="imba-promo">IMBA CHRISTMAS MAKEOVERS · 5 SLOTS ONLY · BOOK BY 20 NOV <a href="https://wa.me/263718611485">BOOK NOW →</a></div>
+<header class="nav">
+  <div class="brand-logo">
+    <img class="js-logo" src="assets/imba-symbol.jpg" alt="IMBA brand symbol"/>
+    <a class="brand" href="index.html">IMBA<small>DESIGN &amp; BUILD</small></a>
+  </div>
+  <button type="button" aria-label="Toggle menu" class="mobile-menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+  <nav class="navlinks">
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="projects.html">Signature Styles</a>
+    <a href="index.html#process">Our Process</a>
+    <a href="index.html#faq">FAQs</a>
+    <a class="btn" href="contact.html">Book a Free Site Visit</a>
+  </nav>
+</header>
+<main>
+  <section class="animated-page-hero">
+    <div class="page-hero-content">
+      <div class="eyebrow">THE INSPIRATION GALLERY</div>
+      <h1>Signature styles.</h1>
+      <p>A curated look at the sculptural lighting, warm timber, and finishes that inspire us.</p>
+    </div>
+    <div class="page-hero-controls">
+      <button type="button" aria-label="Previous image" class="page-prev">←</button>
+      <span class="page-counter">01 / 04</span>
+      <button type="button" aria-label="Next image" class="page-next">→</button>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head">
+      <div class="eyebrow js-gal-eyebrow">THE SIGNATURE COLLECTION</div>
+      <h2 class="js-gal-title">Spaces worth imagining.</h2>
+      <p class="js-gal-sub"></p>
+    </div>
+    <div class="photo-grid" id="imba-photo-grid"></div>
+    <div style="margin-top:46px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <p class="fineprint js-gal-fineprint" style="margin:0"></p>
+      <a class="btn" href="contact.html">Discuss Your Project</a>
+    </div>
+  </section>
+  <div class="lightbox" id="imba-lightbox" hidden>
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" aria-label="Close">×</button>
+      <img alt="Selected signature style"/>
+      <div class="lightbox-bar">
+        <div>
+          <span class="eyebrow js-lb-room" style="margin:0"></span>
+          <div class="js-lb-title" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--forest)"></div>
+        </div>
+        <a class="btn" href="contact.html">Request This Look</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div>
+    <img class="logo-footer js-logo" src="assets/imba-symbol.jpg" alt="IMBA logo"/>
+    <strong style="display:block;letter-spacing:.14em">IMBA DESIGN &amp; BUILD</strong>
+    <p class="js-location">Spaces That Inspire · Harare, Zimbabwe</p>
+  </div>
+  <div class="contact-links">
+    <a class="js-phone1" href="tel:+263718611485">+263 718 611 485</a>
+    <a class="js-phone2" href="tel:+263779487492">+263 779 487 492</a>
+    <a class="js-email" href="mailto:sales@imbadesignandbuild.co.zw">sales@imbadesignandbuild.co.zw</a>
+  </div>
+  <div>
+    <div><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="services.html">Services</a> · <a href="projects.html">Signature Styles</a> · <a href="contact.html">Contact</a></div>
+  </div>
+</footer>
+<a class="wa" id="wa" href="https://wa.me/263718611485" target="_blank" rel="noopener">WhatsApp ↗</a>
+<script src="supabase-config.js"></script>
+<script src="site-defaults.js"></script>
+<script src="site-runtime.js"></script>
+</body>
+</html>
